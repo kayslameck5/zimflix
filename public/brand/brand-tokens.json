@@ -1,0 +1,40 @@
+{
+  "brand": "Zimflix",
+  "version": "1.3",
+  "colors": {
+    "forest": "#063B20",
+    "emerald": "#07843E",
+    "lime": "#75F044",
+    "red": "#D71920",
+    "yellow": "#FFD21F",
+    "flag_green": "#319208",
+    "white": "#FFFFFF",
+    "black": "#080B09",
+    "offwhite": "#F6FAF5",
+    "muted": "#A8C3B0",
+    "gold": "#D4AF37",
+    "gold_light": "#F6E7A8",
+    "gold_dark": "#76540E"
+  },
+  "emblem": {
+    "fill": "#D4AF37",
+    "highlight": "#F6E7A8",
+    "shadow": "#76540E",
+    "outline": "#063B20",
+    "placement": "centered and fully contained inside the striped play mark",
+    "artwork_source": "approved Zimflix Emerald Brand Identity Presentation"
+  },
+  "typography": {
+    "display": "Inter Display ExtraBold",
+    "body": "Inter / system sans-serif"
+  },
+  "logo_construction": {
+    "wordmark": "ZIM in white/forest; FLIX in electric lime/emerald",
+    "signature_symbol": "approved Zimbabwe-colour striped rounded play symbol containing the exact gold Zimbabwe Bird artwork from the approved brand identity presentation"
+  },
+  "usage": {
+    "dark_theme": "Use white ZIM and lime FLIX on forest/near-black surfaces",
+    "light_theme": "Use forest ZIM and emerald FLIX on white/off-white surfaces",
+    "mono": "Use all-white on dark surfaces or forest/black on light surfaces"
+  }
+}

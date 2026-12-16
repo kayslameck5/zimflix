@@ -1,31 +1,50 @@
-# Zimflix — Pre-launch website
+# Zimflix launch site
 
-Zimflix is a Zimbabwe-first digital home for entertainment, music, learning and creators.
+Responsive multi-page pre-launch website for Zimflix using the approved v1.3 Zimbabwe Bird playmark and brand exports. Built with Next.js App Router, React, Framer Motion, Tailwind CSS 4 and Supabase.
 
-This repository contains the lightweight pre-launch waiting-list website. It is intentionally static so it can be deployed directly to Vercel without a Node.js server runtime.
+## Pages
 
-## Features
+- `/` — brand story, ecosystem overview and waitlist registration
+- `/platform` — entertainment and platform overview
+- `/study` — learning product direction
+- `/creators` — creator proposition
+- `/about` — brand story
+- `/preview` — clickable interactive concept preview (not the released product)
+- `/admin` — server-side waitlist dashboard scaffold; **must be protected with admin authentication / Vercel SSO before public launch**
 
-- Responsive investor / early-adopter landing page
-- Automatic browser light/dark preference with a manual override
-- Zimflix green, lime and Zimbabwe-flag accent system
-- Approved Zimflix gold Zimbabwe Bird playmark and light/dark wordmarks
-- Supabase-backed email waitlist with duplicate detection and user feedback
+## Local setup
 
-## Deploy
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
 
-The site is a static HTML deployment. Connect this repository to the existing Vercel project named `zimflix`, use the repository root as the root directory, set Framework Preset to **Other**, and leave the build command empty.
+## Environment variables
 
-## Waitlist backend
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are safe public client settings. The signup route uses this publishable key and a narrow insert-only RLS policy. It does not need a privileged service-role key.
 
-The signup form submits to `public.waitlist_signups` in the connected Supabase project using the public publishable key and insert-only Row Level Security policy. No service-role key is exposed in the browser.
+`SUPABASE_SERVICE_ROLE_KEY` is server-only and should only be configured once `/admin` has a real authentication gate. Never prefix it with `NEXT_PUBLIC_`.
 
-See `supabase/migrations/202611190001_create_waitlist.sql` for the schema and RLS policy.
+The Supabase Edge Function `waitlist-confirmation` needs `RESEND_API_KEY`, `WAITLIST_FROM_EMAIL` (a verified sending domain), and `SITE_URL` configured as Supabase function secrets, plus a database webhook that invokes the function for new `waitlist_signups` records. The function is deployed in the connected Supabase project, but email sending is not active until those pieces are configured.
 
-## Email confirmation
+## Database
 
-The Supabase Edge Function in `supabase/functions/waitlist-confirmation/index.ts` is deployed, but email delivery requires a verified sender domain, a Resend API key, function secrets, and a database webhook. Do not display a confirmation-email success message until delivery is configured.
+`supabase/migrations/202611190001_create_waitlist.sql` creates `public.waitlist_signups`, a unique email index and insert-only RLS policy. The table has been applied to Supabase project ref `vqsulwwcrirxbymdhdul`. Public visitors cannot read the waitlist; privileged read access is reserved for the admin dashboard.
 
-## Scope
+## Branding and interaction
 
-This is a pre-launch marketing and waitlist website, not the production streaming application. Admin functions, investor analytics, creator uploads, streaming, marketplace and monetisation are not part of this site.
+- Approved v1.3 Zimbabwe Bird playmark is used; no replacement chicken/duck illustration.
+- Initial light/dark theme follows `prefers-color-scheme`; explicit user selection is stored locally.
+- Framer Motion provides page/section entrance and interaction motion.
+- The loader is the approved bird/playmark with a rotating animation.
+- The floating assistant is a scripted product guide, not a connected generative AI agent.
+- `/preview` is a visual/interaction prototype and must not be represented as the live service.
+
+## Launch checklist
+
+1. Configure Resend API credentials and a verified sender, then attach the Supabase INSERT webhook to `waitlist-confirmation`.
+2. Implement an authenticated admin gate before setting `SUPABASE_SERVICE_ROLE_KEY`.
+3. Create/push this source to an owned GitHub repository and connect it to the existing Vercel `zimflix` project.
+4. Use a domain you control (or the generated Vercel `*.vercel.app` alias); `zimflix.vercel.com` is not a domain you control and is unverified.
+5. Install dependencies and run `npm run build` in CI before production.

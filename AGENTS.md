@@ -25,3 +25,6 @@ The existing Supabase waitlist table must be inspected before migration. Preserv
 
 ## Workflow
 Audit first, plan, then implement in small commits. Run lint, typecheck, tests and production build. Test mobile, light/dark, accessibility, waitlist duplicates, anonymous permissions and admin authorization. Push to main without force-push, verify the existing Vercel production deployment, and document the deployment URL, commit and any remaining blockers.
+
+## Deployment rule
+After every relevant change, at the end of the job: run checks, commit, push, run `vercel deploy`, verify the deployed URL and output, and report the commit, deployment URL, verification performed and remaining blockers. Redeploy after later relevant changes. Create a preview deployment by default; deploy production only with explicit approval. Never replace the existing Vercel project, use a force-push, expose secrets, or ship a known-broken build.
